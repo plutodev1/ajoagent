@@ -90,7 +90,9 @@ Every claim above is checkable:
 - Source: https://github.com/plutodev1/ajoagent
 
 The dashboard is showing a real circle. Round 1 of "Pluto Circle" collected 1 USD₮ and paid
-out 1,441.969372 cNGN on Celo mainnet:
+out 1,441.969372 cNGN on Celo mainnet. Stated plainly, as in the README: round 1 was a
+self-funded proving run — both member wallets are mine, so the first live execution of the
+swap risked only my own money. The code path is the one a real circle uses.
 
 - Swap (USD₮ → cNGN on Textile FX): https://celoscan.io/tx/0x779311efad7c3c0613326d5d93e7427303827098f676e8a4190ff07926cf33ae
 - Payout to the member: https://celoscan.io/tx/0x8c8c44e877e3e4eb643409c1233d0b0c6bc3caf6e10c0b8dd23b6ac1bd826777

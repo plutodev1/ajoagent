@@ -5,7 +5,8 @@
   "scripts": {
     "ajo": "tsx src/cli.ts",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test test/*.test.ts"
+    "test": "tsx --test test/*.test.ts",
+    "test:onchain": "ONCHAIN=1 tsx --test test/*.test.ts"
   },
   "license": "MIT",
   "dependencies": {

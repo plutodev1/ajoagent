@@ -95,15 +95,22 @@ npm run ajo -- verify 0x<txHash>
 ## Tests
 
 ```bash
-npm test
+npm test            # offline, no network or secrets needed
+npm run test:onchain   # adds read-only checks against Celo mainnet
 ```
 
-Covers the circle state machine (rotation order, pot arithmetic, the `pending` guard that
-stops a crashed payout from swapping twice), the integrity of the shipped circle data, and
-read-only checks against Celo mainnet: that all four transactions of the real payout
-succeeded and carry the attribution tag, that the agent owns ERC-8004 identity 10105, and
-that the agent wallet settled clean. No key and no funds are needed — nothing is sent.
-Onchain checks skip automatically when offline.
+`npm test` covers the circle state machine — rotation order, pot arithmetic, and the
+`pending` guard that stops a crashed payout from swapping the pot twice — plus the integrity
+of the shipped circle data. It needs no network, no key and no `.env`, so it runs clean in CI.
+
+`npm run test:onchain` adds read-only mainnet checks: that all four transactions of the real
+payout succeeded and carry the attribution tag, that the agent owns ERC-8004 identity 10105,
+that both tokens are 6 decimals, and that the agent wallet settled clean. Still no key and no
+funds — nothing is sent.
+
+Those onchain checks retry each receipt lookup. Forno is load-balanced and its pruned nodes
+return null for older receipts, so a single lookup fails intermittently even for a
+transaction that is definitely confirmed.
 
 ## Hackathon rules this follows
 

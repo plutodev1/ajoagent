@@ -1,4 +1,4 @@
-import { test, describe, before } from 'node:test'
+import { test, describe } from 'node:test'
 import assert from 'node:assert/strict'
 import { verifyTx } from '@celo/attribution-tags'
 import { erc20Abi, type Hex } from 'viem'
@@ -21,25 +21,46 @@ const TXS: Record<string, Hex> = {
   'cNGN payout': '0x8c8c44e877e3e4eb643409c1233d0b0c6bc3caf6e10c0b8dd23b6ac1bd826777',
 }
 
-let online = true
+/*
+ * Opt-in: `npm run test:onchain`. The default `npm test` stays offline and
+ * deterministic so reviewers and CI get a clean run without network or secrets.
+ *
+ * Connectivity is resolved BEFORE the tests are declared, because node:test
+ * evaluates the options object (including `skip`) at definition time — deciding
+ * it in a before() hook is too late, the tests are already scheduled.
+ */
+const requested = process.env.ONCHAIN === '1'
+const online = requested && (await pub.getBlockNumber().then(() => true).catch(() => false))
+
+if (!requested) console.log('# onchain checks skipped — run `npm run test:onchain` to include them')
+else if (!online) console.log('# no network — onchain checks skipped')
+
+/**
+ * Forno is load-balanced across nodes and the pruned ones return null for older
+ * receipts, so a single lookup fails intermittently even for a confirmed tx.
+ * Retry until a node that has it answers.
+ */
+async function receiptWithRetry(hash: Hex, attempts = 6) {
+  let last: unknown
+  for (let i = 0; i < attempts; i++) {
+    try {
+      return await pub.getTransactionReceipt({ hash })
+    } catch (e) {
+      last = e
+      await new Promise((r) => setTimeout(r, 400 * (i + 1)))
+    }
+  }
+  throw last
+}
 
 describe('onchain: the real circle', () => {
-  before(async () => {
-    try {
-      await pub.getBlockNumber()
-    } catch {
-      online = false
-      console.log('  (no network — skipping onchain checks)')
-    }
-  })
-
   test('connected to Celo mainnet', { skip: !online }, async () => {
     assert.equal(await pub.getChainId(), CHAIN_ID)
   })
 
   for (const [label, hash] of Object.entries(TXS)) {
     test(`${label} succeeded and carries the attribution tag`, { skip: !online }, async () => {
-      const receipt = await pub.getTransactionReceipt({ hash })
+      const receipt = await receiptWithRetry(hash)
       assert.equal(receipt.status, 'success', `${label} reverted`)
 
       const { codes } = await verifyTx({ client: pub, hash })
