@@ -23,16 +23,26 @@ Built for Celo's *Agents Open for Business* hackathon (Stablecoin Corridors trac
 | ERC-8004 agent ID | [**10105** on 8004scan](https://8004scan.io/agents/celo/10105) |
 | Attribution tag | `celo_e6beca1e3d05` — on every transaction below |
 
-Round 1 of "Pluto Circle" collected 1 USD₮ from two members and paid out **1,441.969372 cNGN**:
+Two circles have run. **Every transaction below carries the attribution tag
+`celo_e6beca1e3d05`** — check any of them with `npm run ajo -- verify <hash>`.
+
+**Circle 2** — 1.008 USD₮ pot → **1,476.176526 cNGN**, paid to a community member
+from the Celo Agent Hackathons Telegram group, outside the team:
+
+| Step | Transaction |
+|---|---|
+| Approve USD₮ to the Textile reactor | [`0x8bf5f008…`](https://celoscan.io/tx/0x8bf5f0088b6942c5901606b7e2849c03d83c6c3b8767de7e13fc197060f00ea6) |
+| Textile FX swap USD₮ → cNGN | [`0x92e057a8…`](https://celoscan.io/tx/0x92e057a89d42654ad6e496f5ca3ad7914e4d6900df4b42eb1a074c6b7f828ed2) |
+| cNGN payout to the member | [`0x10f6d21b…`](https://celoscan.io/tx/0x10f6d21b8a9fed6cf47f290e24c53aed5ff5ec8f5e6580ef4f22bfb3232859f4) |
+
+**Circle 1** — 1 USD₮ pot → **1,441.969372 cNGN**. A self-funded proving run, so the
+first live execution of the swap risked only my own money:
 
 | Step | Transaction |
 |---|---|
 | ERC-8004 registration | [`0xf334706a…`](https://celoscan.io/tx/0xf334706a1f711841698e8dfd1832222d65347f058fdf5019c249259522b88a07) |
-| Approve USD₮ to the Textile reactor | [`0x08172495…`](https://celoscan.io/tx/0x08172495da8bdeabc51e9043ce74f629a78b1c2f25abb083626f614c60847b91) |
 | Textile FX swap USD₮ → cNGN | [`0x779311ef…`](https://celoscan.io/tx/0x779311efad7c3c0613326d5d93e7427303827098f676e8a4190ff07926cf33ae) |
-| cNGN payout to the member | [`0x8c8c44e8…`](https://celoscan.io/tx/0x8c8c44e877e3e4eb643409c1233d0b0c6bc3caf6e10c0b8dd23b6ac1bd826777) |
-
-Check any of them yourself: `npm test` verifies the attribution tag on all four onchain.
+| cNGN payout | [`0x8c8c44e8…`](https://celoscan.io/tx/0x8c8c44e877e3e4eb643409c1233d0b0c6bc3caf6e10c0b8dd23b6ac1bd826777) |
 
 ## How it works
 
@@ -120,10 +130,11 @@ transaction that is definitely confirmed.
 - Payouts go to circle members, never back to the agent operator by design — `initCircle`
   rejects the agent wallet as a member.
 
-**Status, stated plainly:** round 1 above was a self-funded proving run. Both member wallets
-are mine, deliberately, so that the first live execution of the swap risked only my own
-money. The code path it exercised is the same one a real circle uses. A circle with members
-outside the team is the next step, not something already done.
+**Status, stated plainly:** circle 1 was a self-funded proving run — both member wallets are
+mine, deliberately, so the first live execution of the swap risked only my own money. Circle 2
+paid a member outside the team. Contributions in circle 2 came from my wallet and the payout
+was forced early, because the recipient joined as a member without contributing. Nobody is
+using this in production yet.
 
 ## License
 
