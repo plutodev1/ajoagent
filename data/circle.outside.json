@@ -1,0 +1,9 @@
+{
+  "name": "Pluto Circle 2",
+  "organiser": "Favour Ekeleme",
+  "contributionUsdt": "0.008",
+  "members": [
+    { "name": "Community member", "wallet": "0x907A309f219bfE81E9D50316cAA6b02DCF7BB016" },
+    { "name": "Favour (wallet B)", "wallet": "0x4A14ff3DA5B59Ebde17591611F8c449DC704259a" }
+  ]
+}

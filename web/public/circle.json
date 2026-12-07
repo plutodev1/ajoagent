@@ -1,45 +1,46 @@
 {
-  "name": "Pluto Circle",
+  "name": "Pluto Circle 2",
   "organiser": "Favour Ekeleme",
-  "contributionUsdt": "0.5",
+  "contributionUsdt": "0.008",
   "agent": "0xd3775dF8985310aCa976d4ed9413664d208f0d00",
+  "agentId": "10105",
   "members": [
     {
-      "name": "Favour (wallet A)",
-      "wallet": "0x3E9Ba2681Fa796023209584ecE8570ae96Eec4b8"
+      "name": "Community member",
+      "wallet": "0x907A309f219bfE81E9D50316cAA6b02DCF7BB016"
     },
     {
       "name": "Favour (wallet B)",
       "wallet": "0x4A14ff3DA5B59Ebde17591611F8c449DC704259a"
     }
   ],
-  "startBlock": "83856000",
-  "lastScannedBlock": "83856489",
+  "startBlock": "84724987",
+  "lastScannedBlock": "84726847",
   "rounds": [
     {
       "index": 0,
-      "recipient": "0x3E9Ba2681Fa796023209584ecE8570ae96Eec4b8",
+      "recipient": "0x907A309f219bfE81E9D50316cAA6b02DCF7BB016",
       "contributions": [
         {
-          "from": "0x3E9Ba2681Fa796023209584ecE8570ae96Eec4b8",
-          "amount": "500000",
-          "txHash": "0xfdb623b9a1656ea472157b644bbdf73a1e4fbcf337686481e08c396b0777bc9b",
-          "block": "83856187"
+          "from": "0x4A14ff3DA5B59Ebde17591611F8c449DC704259a",
+          "amount": "8000",
+          "txHash": "0xdde8bc9e50bbc1b6c1a298be001d5e103e83e27cde0128d8566eb466e7dae5b2",
+          "block": "84725254"
         },
         {
           "from": "0x4A14ff3DA5B59Ebde17591611F8c449DC704259a",
-          "amount": "500000",
-          "txHash": "0xaf9fd3c9496684622caa384a33be7cd47d21507fa3fa87653129f2bb84e87f41",
-          "block": "83856281"
+          "amount": "1000000",
+          "txHash": "0xeb58951cf095deba625af5052bb970dd69ab4d269593ad783dd876b76e43daaf",
+          "block": "84726801"
         }
       ],
       "payout": {
-        "rfqId": "rfq_HmWNCUnCAtkv88Tb",
-        "usdtIn": "1000000",
-        "cngnOut": "1441969372",
-        "swapTx": "0x779311efad7c3c0613326d5d93e7427303827098f676e8a4190ff07926cf33ae",
-        "payoutTx": "0x8c8c44e877e3e4eb643409c1233d0b0c6bc3caf6e10c0b8dd23b6ac1bd826777",
-        "at": "2026-11-27T05:38:03.809Z"
+        "rfqId": "rfq_mTEf5e7rLky9ZV5U",
+        "usdtIn": "1008000",
+        "cngnOut": "1476176526",
+        "swapTx": "0x92e057a89d42654ad6e496f5ca3ad7914e4d6900df4b42eb1a074c6b7f828ed2",
+        "payoutTx": "0x10f6d21b8a9fed6cf47f290e24c53aed5ff5ec8f5e6580ef4f22bfb3232859f4",
+        "at": "2026-12-07T07:14:01.873Z"
       }
     },
     {
@@ -47,6 +48,5 @@
       "recipient": "0x4A14ff3DA5B59Ebde17591611F8c449DC704259a",
       "contributions": []
     }
-  ],
-  "agentId": "10105"
+  ]
 }
